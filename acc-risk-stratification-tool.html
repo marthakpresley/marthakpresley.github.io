@@ -45,12 +45,16 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:20px}
   .card h2{
     color:var(--teal);font-size:1.15rem;padding-bottom:10px;margin-bottom:16px;
-    border-bottom:2px solid var(--line);display:flex;align-items:baseline;gap:10px;
+    border-bottom:2px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
   }
   .card h2 .tag{
     font-family:Calibri, sans-serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
     color:#fff;background:var(--teal);border-radius:4px;padding:2px 8px;position:relative;top:-2px;
   }
+  .card h2 .tag.axis-a{background:var(--magenta)}
+  .card h2 .tag.axis-b{background:var(--brown)}
+  .card h2 .tag.plan-only{background:var(--blue)}
+  .card .intro{font-size:.88rem;color:var(--muted);margin:-6px 0 14px}
 
   .q{margin-bottom:18px}
   .q:last-child{margin-bottom:0}
@@ -66,6 +70,12 @@
   .opt.sel{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:bold}
   .opt .pts{font-size:.78rem;opacity:.75;margin-left:6px}
   .opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .subpanel{
+    border:1px solid var(--line);border-radius:10px;background:#fafbfc;padding:14px 16px 12px;margin-top:10px;
+  }
+  .subpanel .sp-title{font-size:.85rem;font-weight:bold;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+  .subpanel .q-label{font-size:.95rem}
 
   /* CCI sub-panel */
   .cci-panel{
@@ -101,6 +111,10 @@
   .flag input{margin-top:4px;width:17px;height:17px;accent-color:var(--blue);cursor:pointer}
   .flag label{cursor:pointer;flex:1}
   .flag .f-name{font-weight:bold}
+  .flag .f-name .fpts{
+    font-size:.75rem;background:#faeef5;border:1px solid #e8c7da;border-radius:4px;padding:0 7px;color:var(--magenta);
+    margin-left:8px;font-weight:bold;white-space:nowrap;position:relative;top:-1px;
+  }
   .flag .f-why{font-size:.83rem;color:var(--muted)}
 
   .flag-counter{
@@ -109,32 +123,48 @@
   }
   .flag-counter.hot{color:var(--magenta);border-color:var(--magenta);background:#faeef5;font-weight:bold}
 
+  textarea.reason{
+    width:100%;font-family:inherit;font-size:.9rem;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;
+    margin-top:8px;resize:vertical;min-height:54px;color:var(--ink);
+  }
+  textarea.reason:focus{outline:none;border-color:var(--blue)}
+
   .results{position:sticky;top:16px}
   .score-row{display:flex;gap:14px;margin-bottom:16px}
   .score-box{flex:1;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:center;background:#fafbfc}
   .score-box .n{font-family:Georgia, serif;font-size:1.9rem;color:var(--blue);line-height:1.1}
+  .score-box .n.hot{color:var(--magenta)}
   .score-box .l{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .score-box .trend{font-size:.8rem;margin-top:2px}
   .trend.down{color:var(--magenta);font-weight:bold}
   .trend.flat{color:var(--muted)}
+  .ref-line{font-size:.8rem;color:var(--muted);text-align:right;margin:-8px 0 12px}
+  .ref-line b{color:var(--ink);font-weight:normal}
+
+  .axis-title{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;display:flex;align-items:center;gap:8px}
+  .axis-title::after{content:"";flex:1;height:1px;background:var(--line)}
 
   .tier-band{display:flex;border-radius:8px;overflow:hidden;margin-bottom:6px;border:1px solid var(--line)}
   .tier-seg{
-    flex:1;text-align:center;padding:9px 4px;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;
+    flex:1;text-align:center;padding:9px 4px;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;
     color:#fff;opacity:.32;transition:opacity .15s;font-weight:bold;
   }
-  .tier-seg.low{background:var(--green)}
+  .tier-seg small{display:block;font-size:.68rem;font-weight:normal;letter-spacing:0;text-transform:none;opacity:.9}
+  .tier-seg.stable{background:var(--green)}
   .tier-seg.mod{background:var(--gold);color:#4a3a05}
-  .tier-seg.high{background:var(--magenta)}
+  .tier-seg.high{background:var(--brown)}
+  .tier-seg.int{background:var(--magenta)}
   .tier-seg.on{opacity:1}
 
   .bump{
-    display:none;font-size:.86rem;color:#5a1240;background:#faeef5;
-    border:1px solid #e8c7da;border-radius:8px;padding:9px 12px;margin:10px 0 4px;
+    display:none;font-size:.86rem;color:#333;background:#fafbfc;
+    border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:10px 0 4px;
   }
   .bump.show{display:block}
-  .bump b{color:var(--magenta)}
+  .bump b{color:var(--teal)}
   .bump ul{margin:4px 0 0 18px}
+  .bump .rule{color:var(--magenta);font-weight:bold}
+  .bump .ovr{color:var(--brown);font-weight:bold}
 
   .traj{
     display:none;font-size:.86rem;background:#fdf6e3;border:1px solid var(--gold);
@@ -144,11 +174,30 @@
   .traj b{color:var(--brown)}
 
   .cadence{margin-top:14px;border-radius:10px;padding:16px 18px;color:#fff;display:flex;align-items:center;gap:14px}
-  .cadence.low{background:var(--green)}
+  .cadence.stable{background:var(--green)}
   .cadence.mod{background:var(--gold);color:#4a3a05}
-  .cadence.high{background:var(--magenta)}
+  .cadence.high{background:var(--brown)}
+  .cadence.int{background:var(--magenta)}
   .cadence .big{font-family:Georgia, serif;font-size:1.6rem;white-space:nowrap}
   .cadence .sub{font-size:.9rem;opacity:.92}
+  .cadence .sub .rn{display:block;font-size:.84rem;opacity:.85;margin-top:2px}
+
+  .restrat{
+    display:none;font-size:.86rem;background:#faeef5;border:1px solid #e8c7da;border-radius:8px;
+    padding:9px 12px;margin:8px 0 0;color:#5a1240;
+  }
+  .restrat.show{display:block}
+  .restrat b{color:var(--magenta)}
+
+  .sev-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.9rem}
+  .sev-badge{
+    display:inline-block;border-radius:999px;padding:4px 13px;font-size:.8rem;font-weight:bold;
+    letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--muted);
+  }
+  .sev-badge.std{background:var(--green)}
+  .sev-badge.elev{background:var(--gold);color:#4a3a05}
+  .sev-badge.adv{background:var(--magenta)}
+  .sev-why{font-size:.84rem;color:var(--muted)}
 
   .plan h3{color:var(--teal);font-size:1.02rem;margin:18px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
   .plan ul{list-style:none}
@@ -157,10 +206,11 @@
   .plan li::before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--green)}
   .plan li.flagged::before{background:var(--gold)}
   .plan li.urgent::before{background:var(--magenta)}
+  .plan li.sev::before{background:var(--brown)}
   .plan li.chosen::before{background:var(--blue)}
 
   .hospice-alert{
-    display:none;margin-top:14px;background:#fdf6e3;border:1.5px solid var(--gold);
+    display:none;margin-top:12px;background:#fdf6e3;border:1.5px solid var(--gold);
     border-radius:10px;padding:13px 15px;font-size:.92rem;
   }
   .hospice-alert.show{display:block}
@@ -194,6 +244,9 @@
   .btn.ghost{background:#fff;color:var(--blue)}
   .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
+  .how{font-size:.86rem;color:var(--muted);background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:20px}
+  .how b{color:var(--teal)}
+
   footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;font-size:.8rem;color:var(--muted)}
 </style>
 </head>
@@ -201,7 +254,7 @@
 
 <header>
   <h1>ACC Risk Stratification &amp; Visit Cadence Tool</h1>
-  <p>LACE Index + Charlson Comorbidity Index + Palliative Performance Scale &middot; Alive Complex Care</p>
+  <p>Instability Score (visit cadence) + Prognostic Severity (goals of care) &middot; Alive Complex Care &middot; v2</p>
 </header>
 
 <div class="wrap">
@@ -209,133 +262,78 @@
   <!-- ============ LEFT: DATA ENTRY ============ -->
   <div>
 
+    <div class="how">
+      <b>How this works.</b> Two separate axes. <b>Instability</b> (recent acute utilization, functional trajectory, and new or changing risk) sets the <b>visit cadence</b>. <b>Prognostic severity</b> (Charlson and absolute PPS) sets the <b>goals-of-care and hospice-review prompts</b> but does not change cadence &mdash; in our population nearly every patient is seriously ill; what differs is how unstable they are right now. Re-stratify at every provider visit and after any ED visit or hospitalization.
+    </div>
+
+    <!-- ---------- AXIS A: INSTABILITY ---------- -->
     <div class="card">
-      <h2>LACE Index <span class="tag">Required</span></h2>
+      <h2>Acute Utilization, past 6 months <span class="tag axis-a">Instability</span> <span class="tag">Required</span></h2>
+      <p class="intro">Include observation stays as admissions. Points shown feed the Instability Score.</p>
 
       <div class="q">
-        <div class="q-label">L &mdash; Length of stay, most recent admission</div>
-        <div class="q-help">If the patient has not been hospitalized in the past 6 months, select "No recent admission."</div>
-        <div class="opts" data-group="L" role="radiogroup" aria-label="Length of stay">
-          <button class="opt" data-pts="0">No recent admission<span class="pts">0</span></button>
-          <button class="opt" data-pts="0">&lt;1 day<span class="pts">0</span></button>
-          <button class="opt" data-pts="1">1 day<span class="pts">1</span></button>
-          <button class="opt" data-pts="2">2 days<span class="pts">2</span></button>
-          <button class="opt" data-pts="3">3 days<span class="pts">3</span></button>
-          <button class="opt" data-pts="4">4&ndash;6 days<span class="pts">4</span></button>
-          <button class="opt" data-pts="5">7&ndash;13 days<span class="pts">5</span></button>
-          <button class="opt" data-pts="7">&ge;14 days<span class="pts">7</span></button>
+        <div class="q-label">Most recent hospital discharge</div>
+        <div class="q-help">Readmission risk is concentrated in the first 30 days. A discharge within 30 days places the patient in the Intensive tier regardless of score.</div>
+        <div class="opts" data-group="RECENCY" role="radiogroup" aria-label="Most recent hospital discharge">
+          <button class="opt" data-pts="0">None in past 6 months<span class="pts">0</span></button>
+          <button class="opt" data-pts="1">91&ndash;180 days ago<span class="pts">+1</span></button>
+          <button class="opt" data-pts="2">31&ndash;90 days ago<span class="pts">+2</span></button>
+          <button class="opt" data-pts="4">&le;30 days ago<span class="pts">+4 &middot; Intensive</span></button>
         </div>
       </div>
 
       <div class="q">
-        <div class="q-label">A &mdash; Acuity of admission</div>
-        <div class="q-help">Was the most recent admission emergent (through the ED) or elective?</div>
-        <div class="opts" data-group="A" role="radiogroup" aria-label="Acuity of admission">
-          <button class="opt" data-pts="0">No recent admission / elective<span class="pts">0</span></button>
-          <button class="opt" data-pts="3">Emergent (via ED)<span class="pts">3</span></button>
+        <div class="q-label">Inpatient / observation admissions, past 6 months</div>
+        <div class="opts" data-group="ADM" role="radiogroup" aria-label="Admissions in past 6 months">
+          <button class="opt" data-pts="0">0<span class="pts">0</span></button>
+          <button class="opt" data-pts="1">1<span class="pts">+1</span></button>
+          <button class="opt" data-pts="2">2<span class="pts">+2</span></button>
+          <button class="opt" data-pts="3">3 or more<span class="pts">+3</span></button>
         </div>
       </div>
 
       <div class="q">
-        <div class="q-label">C &mdash; Comorbidity (Charlson Comorbidity Index)</div>
-        <div class="q-help">Complete the calculator below. The disease score feeds the LACE C component automatically; age points count toward the CCI total and survival estimate but not LACE, per the original LACE derivation.</div>
-
-        <div class="cci-panel">
-          <div class="q" style="margin-bottom:14px">
-            <div class="q-label">Age</div>
-            <div class="opts" data-group="CCIAGE" role="radiogroup" aria-label="Age">
-              <button class="opt" data-pts="0">&lt;50<span class="pts">0</span></button>
-              <button class="opt" data-pts="1">50&ndash;59<span class="pts">+1</span></button>
-              <button class="opt" data-pts="2">60&ndash;69<span class="pts">+2</span></button>
-              <button class="opt" data-pts="3">70&ndash;79<span class="pts">+3</span></button>
-              <button class="opt" data-pts="4">&ge;80<span class="pts">+4</span></button>
-            </div>
-          </div>
-
-          <div class="q-label" style="margin-bottom:6px">Conditions <span style="font-weight:normal;font-size:.83rem;color:var(--muted)">(select all that apply)</span></div>
-          <div class="cci-grid" id="cci-conditions">
-            <button class="cci-item" data-pts="1">Myocardial infarction<span class="pts">+1</span></button>
-            <button class="cci-item" data-pts="1" data-cond="hf">Congestive heart failure<span class="pts">+1</span></button>
-            <button class="cci-item" data-pts="1">Peripheral vascular disease<span class="pts">+1</span></button>
-            <button class="cci-item" data-pts="1">CVA or TIA<span class="pts">+1</span></button>
-            <button class="cci-item" data-pts="1" data-cond="dementia">Dementia<span class="pts">+1</span></button>
-            <button class="cci-item" data-pts="1" data-cond="copd">COPD / chronic pulmonary disease<span class="pts">+1</span></button>
-            <button class="cci-item" data-pts="1">Connective tissue disease<span class="pts">+1</span></button>
-            <button class="cci-item" data-pts="1">Peptic ulcer disease<span class="pts">+1</span></button>
-            <button class="cci-item" data-pts="2">Hemiplegia<span class="pts">+2</span></button>
-            <button class="cci-item" data-pts="2" data-cond="esrd">Moderate-severe CKD<span class="pts">+2</span></button>
-            <button class="cci-item" data-pts="2">Leukemia<span class="pts">+2</span></button>
-            <button class="cci-item" data-pts="2">Lymphoma<span class="pts">+2</span></button>
-            <button class="cci-item" data-pts="6">AIDS<span class="pts">+6</span></button>
-          </div>
-
-          <div class="cci-graded">
-            <div class="g-name">Liver disease</div>
-            <div class="opts" data-group="CCILIVER" role="radiogroup" aria-label="Liver disease">
-              <button class="opt sel" data-pts="0">None<span class="pts">0</span></button>
-              <button class="opt" data-pts="1">Mild<span class="pts">+1</span></button>
-              <button class="opt" data-pts="3">Moderate-severe<span class="pts">+3</span></button>
-            </div>
-          </div>
-
-          <div class="cci-graded">
-            <div class="g-name">Diabetes mellitus</div>
-            <div class="opts" data-group="CCIDM" role="radiogroup" aria-label="Diabetes">
-              <button class="opt sel" data-pts="0">None<span class="pts">0</span></button>
-              <button class="opt" data-pts="1">Uncomplicated<span class="pts">+1</span></button>
-              <button class="opt" data-pts="2">End-organ damage<span class="pts">+2</span></button>
-            </div>
-          </div>
-
-          <div class="cci-graded">
-            <div class="g-name">Solid tumor</div>
-            <div class="opts" data-group="CCITUMOR" role="radiogroup" aria-label="Solid tumor">
-              <button class="opt sel" data-pts="0">None<span class="pts">0</span></button>
-              <button class="opt" data-pts="2">Localized<span class="pts">+2</span></button>
-              <button class="opt" data-pts="6">Metastatic<span class="pts">+6</span></button>
-            </div>
-          </div>
-
-          <div class="cci-total">
-            <span>CCI total: <b id="cci-total">&ndash;</b></span>
-            <span>Est. 10-year survival: <b id="cci-surv">&ndash;</b></span>
-            <span>LACE C points: <b id="cci-lace">&ndash;</b></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="q">
-        <div class="q-label">E &mdash; ED visits in the past 6 months</div>
+        <div class="q-label">ED visits, past 6 months</div>
         <div class="q-help">Count all ED visits, including those that led to admission.</div>
         <div class="opts" data-group="E" role="radiogroup" aria-label="ED visits">
           <button class="opt" data-pts="0">0<span class="pts">0</span></button>
-          <button class="opt" data-pts="1">1<span class="pts">1</span></button>
-          <button class="opt" data-pts="2">2<span class="pts">2</span></button>
-          <button class="opt" data-pts="3">3<span class="pts">3</span></button>
-          <button class="opt" data-pts="4">&ge;4<span class="pts">4</span></button>
+          <button class="opt" data-pts="1">1<span class="pts">+1</span></button>
+          <button class="opt" data-pts="2">2<span class="pts">+2</span></button>
+          <button class="opt" data-pts="3">3 or more<span class="pts">+3</span></button>
+        </div>
+      </div>
+
+      <div class="subpanel">
+        <div class="sp-title">Most recent admission detail &mdash; LACE reference only (optional)</div>
+        <div class="q-help" style="margin-bottom:10px">Completes the LACE index for documentation and comparison with v1. LACE does <u>not</u> set the tier.</div>
+        <div class="q" style="margin-bottom:12px">
+          <div class="q-label">Length of stay</div>
+          <div class="opts" data-group="L" role="radiogroup" aria-label="Length of stay">
+            <button class="opt" data-pts="0">&lt;1 day</button>
+            <button class="opt" data-pts="1">1 day</button>
+            <button class="opt" data-pts="2">2 days</button>
+            <button class="opt" data-pts="3">3 days</button>
+            <button class="opt" data-pts="4">4&ndash;6 days</button>
+            <button class="opt" data-pts="5">7&ndash;13 days</button>
+            <button class="opt" data-pts="7">&ge;14 days</button>
+          </div>
+        </div>
+        <div class="q" style="margin-bottom:0">
+          <div class="q-label">Acuity</div>
+          <div class="opts" data-group="A" role="radiogroup" aria-label="Acuity of admission">
+            <button class="opt" data-pts="0">Elective</button>
+            <button class="opt" data-pts="3">Emergent (via ED)</button>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h2>Hospital Utilization <span class="tag" style="background:var(--brown)">Optional</span></h2>
-      <div class="q">
-        <div class="q-label">Inpatient admissions in the past 6 months</div>
-        <div class="q-help">All inpatient admissions (any hospital), if known. More than 1 admission escalates the risk tier one level.</div>
-        <div class="opts" data-group="ADM" role="radiogroup" aria-label="Admissions in past 6 months">
-          <button class="opt" data-pts="0">0</button>
-          <button class="opt" data-pts="1">1</button>
-          <button class="opt" data-pts="2">2</button>
-          <button class="opt" data-pts="3">3 or more</button>
-        </div>
-      </div>
-    </div>
+      <h2>Function &amp; Trajectory <span class="tag axis-a">Instability</span> <span class="tag">Required</span></h2>
+      <p class="intro">PPS today is required. The <i>change</i> in PPS scores for instability; the <i>absolute</i> PPS feeds prognostic severity below.</p>
 
-    <div class="card">
-      <h2>Palliative Performance Scale <span class="tag">Required</span></h2>
       <div class="q">
         <div class="q-label">PPS today</div>
-        <div class="q-help">PPS &le;40% escalates the risk tier one level.</div>
         <div class="opts" data-group="PPS" role="radiogroup" aria-label="PPS today">
           <button class="opt" data-pts="100">100%</button>
           <button class="opt" data-pts="90">90%</button>
@@ -352,10 +350,10 @@
       </div>
 
       <div class="q">
-        <div class="q-label">PPS on admission (trend)</div>
-        <div class="q-help">PPS at admission to ACC. A decline of &ge;20 points since admission indicates rapid functional decline and prompts trajectory documentation.</div>
-        <div class="opts" data-group="PPSPRIOR" role="radiogroup" aria-label="PPS on admission">
-          <button class="opt" data-pts="-1">Unknown / not assessed</button>
+        <div class="q-label">PPS at last stratification (or at ACC admission if first)</div>
+        <div class="q-help">Decline of 10 points = +1. Decline of &ge;20 points = +3 and triggers trajectory documentation.</div>
+        <div class="opts" data-group="PPSPRIOR" role="radiogroup" aria-label="PPS at last stratification">
+          <button class="opt" data-pts="-1">Unknown / first assessment</button>
           <button class="opt" data-pts="100">100%</button>
           <button class="opt" data-pts="90">90%</button>
           <button class="opt" data-pts="80">80%</button>
@@ -370,38 +368,122 @@
     </div>
 
     <div class="card">
-      <h2>Additional Risk Indicators <span class="tag" style="background:var(--brown)">Escalate at &ge;2</span></h2>
-      <div class="q-help" style="margin-bottom:10px">Each factor adds targeted actions to the plan. Two or more together escalate the risk tier one level.</div>
+      <h2>Dynamic Risk Indicators <span class="tag axis-a">Instability</span> <span class="tag" style="background:var(--muted)">Scored</span></h2>
+      <p class="intro">New or changing problems that predict near-term acute events. Each adds points and targeted actions.</p>
+
+      <div class="flag">
+        <input type="checkbox" id="f-cg" data-flag="cg" data-pts="3">
+        <label for="f-cg">
+          <div class="f-name">Caregiver breakdown <span class="fpts">+3</span></div>
+          <div class="f-why">New or worsening gap in caregiver support in the past 30 days &mdash; caregiver illness, death, burnout, or placement pending. (Chronic "lives alone" is a static indicator below.)</div>
+        </label>
+      </div>
+
+      <div class="flag">
+        <input type="checkbox" id="f-sx" data-flag="sx" data-pts="2">
+        <label for="f-sx">
+          <div class="f-name">New or uncontrolled symptom, or high-risk medication change <span class="fpts">+2</span></div>
+          <div class="f-why">In the past 30 days: symptom not controlled on current plan, or start/dose change of opioid, insulin, anticoagulant, antipsychotic, or diuretic.</div>
+        </label>
+      </div>
+
+      <div class="flag">
+        <input type="checkbox" id="f-falls" data-flag="falls" data-pts="1">
+        <label for="f-falls">
+          <div class="f-name">Fall with injury, or &ge;2 falls, in the past 90 days <span class="fpts">+1</span></div>
+          <div class="f-why">Strong predictor of ED visits, hip fracture, functional decline</div>
+        </label>
+      </div>
+
+      <div class="flag">
+        <input type="checkbox" id="f-wt" data-flag="wt" data-pts="1">
+        <label for="f-wt">
+          <div class="f-name">Unintentional weight loss &gt;5% in 6 months <span class="fpts">+1</span></div>
+          <div class="f-why">Marker of disease trajectory decline; supports hospice LCD documentation</div>
+        </label>
+      </div>
+
+      <div class="flag-counter" id="flag-counter">0 dynamic indicators selected &mdash; 0 points</div>
+    </div>
+
+    <!-- ---------- AXIS B: SEVERITY ---------- -->
+    <div class="card">
+      <h2>Comorbidity &mdash; Charlson Index <span class="tag axis-b">Severity</span></h2>
+      <p class="intro">Feeds prognostic severity and the LACE reference score. Does not change visit cadence.</p>
+
+      <div class="cci-panel">
+        <div class="q" style="margin-bottom:14px">
+          <div class="q-label">Age</div>
+          <div class="opts" data-group="CCIAGE" role="radiogroup" aria-label="Age">
+            <button class="opt" data-pts="0">&lt;50<span class="pts">0</span></button>
+            <button class="opt" data-pts="1">50&ndash;59<span class="pts">+1</span></button>
+            <button class="opt" data-pts="2">60&ndash;69<span class="pts">+2</span></button>
+            <button class="opt" data-pts="3">70&ndash;79<span class="pts">+3</span></button>
+            <button class="opt" data-pts="4">&ge;80<span class="pts">+4</span></button>
+          </div>
+        </div>
+
+        <div class="q-label" style="margin-bottom:6px">Conditions <span style="font-weight:normal;font-size:.83rem;color:var(--muted)">(select all that apply)</span></div>
+        <div class="cci-grid" id="cci-conditions">
+          <button class="cci-item" data-pts="1">Myocardial infarction<span class="pts">+1</span></button>
+          <button class="cci-item" data-pts="1" data-cond="hf">Congestive heart failure<span class="pts">+1</span></button>
+          <button class="cci-item" data-pts="1">Peripheral vascular disease<span class="pts">+1</span></button>
+          <button class="cci-item" data-pts="1">CVA or TIA<span class="pts">+1</span></button>
+          <button class="cci-item" data-pts="1" data-cond="dementia">Dementia<span class="pts">+1</span></button>
+          <button class="cci-item" data-pts="1" data-cond="copd">COPD / chronic pulmonary disease<span class="pts">+1</span></button>
+          <button class="cci-item" data-pts="1">Connective tissue disease<span class="pts">+1</span></button>
+          <button class="cci-item" data-pts="1">Peptic ulcer disease<span class="pts">+1</span></button>
+          <button class="cci-item" data-pts="2">Hemiplegia<span class="pts">+2</span></button>
+          <button class="cci-item" data-pts="2" data-cond="esrd">Moderate-severe CKD<span class="pts">+2</span></button>
+          <button class="cci-item" data-pts="2">Leukemia<span class="pts">+2</span></button>
+          <button class="cci-item" data-pts="2">Lymphoma<span class="pts">+2</span></button>
+          <button class="cci-item" data-pts="6">AIDS<span class="pts">+6</span></button>
+        </div>
+
+        <div class="cci-graded">
+          <div class="g-name">Liver disease</div>
+          <div class="opts" data-group="CCILIVER" role="radiogroup" aria-label="Liver disease">
+            <button class="opt sel" data-pts="0">None<span class="pts">0</span></button>
+            <button class="opt" data-pts="1">Mild<span class="pts">+1</span></button>
+            <button class="opt" data-pts="3">Moderate-severe<span class="pts">+3</span></button>
+          </div>
+        </div>
+
+        <div class="cci-graded">
+          <div class="g-name">Diabetes mellitus</div>
+          <div class="opts" data-group="CCIDM" role="radiogroup" aria-label="Diabetes">
+            <button class="opt sel" data-pts="0">None<span class="pts">0</span></button>
+            <button class="opt" data-pts="1">Uncomplicated<span class="pts">+1</span></button>
+            <button class="opt" data-pts="2">End-organ damage<span class="pts">+2</span></button>
+          </div>
+        </div>
+
+        <div class="cci-graded">
+          <div class="g-name">Solid tumor</div>
+          <div class="opts" data-group="CCITUMOR" role="radiogroup" aria-label="Solid tumor">
+            <button class="opt sel" data-pts="0">None<span class="pts">0</span></button>
+            <button class="opt" data-pts="2">Localized<span class="pts">+2</span></button>
+            <button class="opt" data-pts="6">Metastatic<span class="pts">+6</span></button>
+          </div>
+        </div>
+
+        <div class="cci-total">
+          <span>CCI total: <b id="cci-total">&ndash;</b></span>
+          <span>Est. 10-year survival: <b id="cci-surv">&ndash;</b></span>
+          <span>LACE C points: <b id="cci-lace">&ndash;</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Static Risk Indicators <span class="tag plan-only">Plan only</span></h2>
+      <p class="intro">Chronic features common across our census. They add targeted actions to the plan but do not change cadence or score.</p>
 
       <div class="flag">
         <input type="checkbox" id="f-poly" data-flag="poly">
         <label for="f-poly">
           <div class="f-name">Polypharmacy (&ge;10 scheduled medications)</div>
           <div class="f-why">Associated with adverse drug events and readmission</div>
-        </label>
-      </div>
-
-      <div class="flag">
-        <input type="checkbox" id="f-alone" data-flag="alone">
-        <label for="f-alone">
-          <div class="f-name">Lives alone or inadequate caregiver support</div>
-          <div class="f-why">Social isolation predicts ED use and readmission</div>
-        </label>
-      </div>
-
-      <div class="flag">
-        <input type="checkbox" id="f-falls" data-flag="falls">
-        <label for="f-falls">
-          <div class="f-name">&ge;2 falls in the past 6 months, or any fall with injury</div>
-          <div class="f-why">Strong predictor of ED visits, hip fracture, functional decline</div>
-        </label>
-      </div>
-
-      <div class="flag">
-        <input type="checkbox" id="f-wt" data-flag="wt">
-        <label for="f-wt">
-          <div class="f-name">Unintentional weight loss &gt;5% in 6 months</div>
-          <div class="f-why">Marker of disease trajectory decline; supports hospice LCD documentation</div>
         </label>
       </div>
 
@@ -413,11 +495,30 @@
         </label>
       </div>
 
-      <div class="flag-counter" id="flag-counter">0 of 5 indicators selected &mdash; 2 or more escalates the tier</div>
+      <div class="flag">
+        <input type="checkbox" id="f-alone" data-flag="alone">
+        <label for="f-alone">
+          <div class="f-name">Lives alone or chronically limited caregiver support</div>
+          <div class="f-why">Stable arrangement. If support has newly broken down, select Caregiver breakdown above instead.</div>
+        </label>
+      </div>
     </div>
 
     <div class="card">
-      <h2>Plan Additions <span class="tag" style="background:var(--blue)">Provider-selected</span></h2>
+      <h2>Clinician Adjustment <span class="tag" style="background:var(--muted)">Optional</span></h2>
+      <p class="intro">Override the calculated tier by one level when clinical judgment warrants. The reason is carried into the summary.</p>
+      <div class="q">
+        <div class="opts" data-group="OVR" role="radiogroup" aria-label="Clinician adjustment">
+          <button class="opt sel" data-pts="0">No adjustment</button>
+          <button class="opt" data-pts="1">Step up one tier</button>
+          <button class="opt" data-pts="-1">Step down one tier</button>
+        </div>
+        <textarea class="reason" id="ovr-reason" placeholder="Reason for adjustment (required if adjusting) &mdash; e.g., stable bedbound patient with excellent 24-hour caregiving; or new behavioral symptoms not captured above" style="display:none"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Plan Additions <span class="tag plan-only">Provider-selected</span></h2>
       <div class="q-help" style="margin-bottom:10px">Select any interventions to add to this patient's plan.</div>
       <div class="pills" id="interventions">
         <button class="pill" data-int="Social work referral">Social work referral</button>
@@ -455,35 +556,42 @@
       <h2>Risk Summary</h2>
 
       <div class="score-row">
-        <div class="score-box"><div class="n" id="lace-n">&ndash;</div><div class="l">LACE Score</div></div>
-        <div class="score-box"><div class="n" id="cci-n">&ndash;</div><div class="l">CCI</div></div>
+        <div class="score-box"><div class="n" id="inst-n">&ndash;</div><div class="l">Instability</div></div>
         <div class="score-box">
           <div class="n" id="pps-n">&ndash;</div>
           <div class="l">PPS</div>
           <div class="trend" id="pps-trend"></div>
         </div>
+        <div class="score-box"><div class="n" id="cci-n">&ndash;</div><div class="l">CCI</div></div>
       </div>
+      <div class="ref-line">LACE (reference): <b id="lace-n">&ndash;</b></div>
 
+      <div class="axis-title">Visit cadence tier</div>
       <div class="tier-band" aria-hidden="true">
-        <div class="tier-seg low" id="seg-low">Low 0&ndash;4</div>
-        <div class="tier-seg mod" id="seg-mod">Mod 5&ndash;9</div>
-        <div class="tier-seg high" id="seg-high">High &ge;10</div>
+        <div class="tier-seg stable" id="seg-stable">Stable<small>0&ndash;1</small></div>
+        <div class="tier-seg mod" id="seg-mod">Moderate<small>2&ndash;4</small></div>
+        <div class="tier-seg high" id="seg-high">High<small>5&ndash;8</small></div>
+        <div class="tier-seg int" id="seg-int">Intensive<small>&ge;9</small></div>
       </div>
 
       <div class="bump" id="bump-note"></div>
-      <div class="traj" id="traj-note"></div>
 
       <div class="cadence" id="cadence-box" style="display:none">
         <div class="big" id="cadence-big"></div>
         <div class="sub" id="cadence-sub"></div>
       </div>
+      <div class="restrat" id="restrat-note"></div>
 
-      <div class="hospice-alert" id="hospice-alert">
-        <b>Hospice eligibility review indicated.</b> High risk with PPS &le;40% &mdash; discuss goals of care and evaluate against LCD criteria. Document functional decline (PPS trend, weight, intake) to support certification if appropriate.
+      <div class="axis-title">Prognostic severity</div>
+      <div class="sev-row" id="sev-row">
+        <span class="sev-badge" id="sev-badge">&ndash;</span>
+        <span class="sev-why" id="sev-why">Enter PPS (and Charlson, if known).</span>
       </div>
+      <div class="traj" id="traj-note"></div>
+      <div class="hospice-alert" id="hospice-alert"></div>
 
       <div class="plan" id="plan-area">
-        <p class="empty-note" id="plan-empty">Complete the LACE items (including age in the Charlson calculator) and PPS to generate the visit cadence and care plan.</p>
+        <p class="empty-note" id="plan-empty">Complete the three utilization items and PPS today to generate the visit cadence and care plan.</p>
         <div id="plan-content"></div>
       </div>
     </div>
@@ -491,19 +599,108 @@
 </div>
 
 <footer>
-  For clinical decision support only; does not replace provider judgment. LACE: van Walraven et al., CMAJ 2010. CCI: Charlson et al., 1987. PPS: Victoria Hospice, v2. This tool stores no patient data.
+  For clinical decision support only; does not replace provider judgment. Instability Score is an ACC-derived composite (recency-weighted utilization, PPS trajectory, dynamic indicators); it is not externally validated and should be re-calibrated against ACC utilization data. LACE: van Walraven et al., CMAJ 2010 (shown for reference). CCI: Charlson et al., 1987. PPS: Victoria Hospice, v2. This tool stores no patient data.
 </footer>
 
 <script>
 const state = {
-  L:null, A:null, E:null, ADM:null, PPS:null, PPSPRIOR:null,
+  RECENCY:null, ADM:null, E:null, L:null, A:null,
+  PPS:null, PPSPRIOR:null,
   CCIAGE:null, CCILIVER:0, CCIDM:0, CCITUMOR:0,
+  OVR:0,
   flags:{}, ints:{}
 };
-const cciChecks = new Set(); // indices of selected condition buttons
-let lastTierLabel = null, lastCadence = null, lastLace = null, lastEsc = [], lastBaseTier = null;
-let lastRapid = false, lastHospice = false, lastCci = null, lastSurv = null;
+const cciChecks = new Set();
 
+// snapshot of last render, for the summary
+let last = {
+  ready:false, tier:null, baseTier:null, score:null, breakdown:[], ruleIntensive:false,
+  ovr:0, ovrReason:'', lace:null, laceParts:null, cci:null, surv:null,
+  sev:null, sevWhy:'', ppsDelta:null, rapid:false, hospice:false, restratDate:null
+};
+
+const ORDER = ['stable','mod','high','int'];
+const TIERS = {
+  stable:{ label:'Stable',    cadence:'q8 weeks', rn:'Monthly RN/MA touchpoint',           cls:'stable' },
+  mod:   { label:'Moderate',  cadence:'q6 weeks', rn:'Monthly RN/MA touchpoint',           cls:'mod' },
+  high:  { label:'High',      cadence:'q4 weeks', rn:'RN/MA touchpoint every 2 weeks',     cls:'high' },
+  int:   { label:'Intensive', cadence:'q2 weeks', rn:'Weekly RN/MA touchpoint · 30 days, then re-stratify', cls:'int' }
+};
+function tierFromScore(s){ return s<=1 ? 0 : (s<=4 ? 1 : (s<=8 ? 2 : 3)); }
+
+const BASE_PLANS = {
+  stable: [
+    'Provider or APP visit every 8 weeks',
+    'Monthly RN/MA telephonic touchpoint; document toward PCM clinical-staff time (99426/99427)',
+    'Medication reconciliation at each visit',
+    'Advance care planning conversation; document and bill ACP (99497) if ≥16 min',
+    'Confirm after-hours triage number is posted in the home',
+    'Re-stratify at every visit and after any ED visit or hospitalization'
+  ],
+  mod: [
+    'Provider or APP visit every 6 weeks',
+    'Monthly RN/MA telephonic touchpoint; document toward PCM clinical-staff time (99426/99427)',
+    'Post-discharge call within 48–72 hours after any hospitalization or ED visit',
+    'Medication reconciliation and deprescribing review',
+    'Review goals of care; update ACP documents if changed',
+    'Verify PCM consent and monthly time documentation are current',
+    'Re-stratify at every visit and after any ED visit or hospitalization'
+  ],
+  high: [
+    'Provider or APP visit every 4 weeks',
+    'RN/MA telephonic touchpoint every 2 weeks; document toward PCM clinical-staff time (99426/99427)',
+    'Post-discharge call within 48–72 hours and visit within 7 days after any hospitalization or ED visit',
+    'Medication reconciliation and deprescribing review',
+    'Goals-of-care conversation this visit; confirm code status and surrogate',
+    'Caregiver burden assessment; social work referral if strained',
+    'Review after-hours escalation plan with patient and caregiver',
+    'Re-stratify at every visit and after any ED visit or hospitalization'
+  ],
+  int: [
+    'Provider or APP visit every 2 weeks for 30 days; first visit within 7 days of tier assignment',
+    'If post-discharge: face-to-face visit within 7 days and consider TCM (99495/99496) if criteria met',
+    'Weekly RN/MA telephonic touchpoint; document toward PCM clinical-staff time (99426/99427)',
+    'Medication reconciliation against discharge summary; resolve discrepancies and obtain new prescriptions',
+    'Same-week visit after any new hospitalization or ED visit',
+    'Goals-of-care conversation this visit; confirm code status and surrogate',
+    'Symptom management protocol review; ensure urgent-symptom orders are in place in the home',
+    'Review after-hours escalation plan with patient and caregiver',
+    'Re-stratify at 30 days: step down to High if no new acute event; remain Intensive only with a new event or active decline'
+  ]
+};
+
+const FLAG_NAMES = {
+  cg:'Caregiver breakdown', sx:'New/uncontrolled symptom or high-risk med change',
+  falls:'Fall with injury / recurrent falls', wt:'Unintentional weight loss >5%',
+  poly:'Polypharmacy (≥10 meds)', cog:'Cognitive impairment', alone:'Lives alone / limited support (chronic)'
+};
+const DYNAMIC = ['cg','sx','falls','wt'];
+const FLAG_PLANS = {
+  cg:    'Caregiver breakdown — urgent social work referral; assess safety of current arrangement; explore respite, paid caregiving, or placement; schedule family meeting',
+  sx:    'New symptom or high-risk medication change — RN follow-up call within 72 hours; confirm patient/caregiver understand the change; review monitoring parameters and when to call',
+  falls: 'Fall risk — home safety evaluation; PT referral; review orthostatic-risk and sedating medications',
+  wt:    'Weight loss — nutrition support discussion; trend weights each visit; document decline (supports LCD criteria if hospice-eligible)',
+  poly:  'Polypharmacy — structured deprescribing review; consider pharmacist consult; prioritize Beers-list agents',
+  cog:   'Cognitive impairment — assess decision-making capacity; confirm healthcare surrogate documented; simplify medication regimen; caregiver education',
+  alone: 'Limited support — social work referral; establish emergency contact plan; consider personal emergency response system'
+};
+
+const SEV_PLANS = {
+  adv: [
+    'Hospice eligibility review this visit — evaluate against applicable LCD criteria; document functional decline (PPS trend, weights, intake)',
+    'Prognosis-framed goals-of-care conversation; confirm code status, surrogate, and preferred setting of care',
+    'Ensure urgent-symptom orders and medications are in the home'
+  ],
+  elev: [
+    'Goals-of-care conversation within the next two visits; update ACP documents',
+    'Confirm healthcare surrogate is documented and informed'
+  ],
+  std: [
+    'Advance care planning documented; revisit with any change in condition'
+  ]
+};
+
+/* ---------- wiring ---------- */
 document.querySelectorAll('.opts').forEach(group=>{
   const key = group.dataset.group;
   group.querySelectorAll('.opt').forEach(btn=>{
@@ -511,6 +708,9 @@ document.querySelectorAll('.opts').forEach(group=>{
       group.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
       btn.classList.add('sel');
       state[key] = parseInt(btn.dataset.pts,10);
+      if(key==='OVR'){
+        document.getElementById('ovr-reason').style.display = state.OVR===0 ? 'none' : 'block';
+      }
       render();
     });
   });
@@ -536,70 +736,25 @@ document.querySelectorAll('#interventions .pill, #pathways .pill').forEach(p=>{
   });
 });
 
+document.getElementById('ovr-reason').addEventListener('input', ()=>{ last.ovrReason = document.getElementById('ovr-reason').value.trim(); });
+
 function resetAll(){
-  ['L','A','E','ADM','PPS','PPSPRIOR','CCIAGE'].forEach(k=>state[k]=null);
-  state.CCILIVER = 0; state.CCIDM = 0; state.CCITUMOR = 0;
+  ['RECENCY','ADM','E','L','A','PPS','PPSPRIOR','CCIAGE'].forEach(k=>state[k]=null);
+  state.CCILIVER = 0; state.CCIDM = 0; state.CCITUMOR = 0; state.OVR = 0;
   state.flags = {}; state.ints = {};
   cciChecks.clear();
   document.querySelectorAll('.opt, .cci-item').forEach(b=>b.classList.remove('sel'));
-  // restore "None" defaults on graded CCI rows
-  ['CCILIVER','CCIDM','CCITUMOR'].forEach(g=>{
+  ['CCILIVER','CCIDM','CCITUMOR','OVR'].forEach(g=>{
     const grp = document.querySelector('.opts[data-group="'+g+'"]');
     if(grp) grp.querySelector('.opt').classList.add('sel');
   });
   document.querySelectorAll('.flag input').forEach(cb=>cb.checked=false);
   document.querySelectorAll('#interventions .pill, #pathways .pill').forEach(p=>p.classList.remove('sel'));
+  const ta = document.getElementById('ovr-reason'); ta.value=''; ta.style.display='none';
   render();
 }
 
-const TIERS = {
-  low:  { label:'Low',      cadence:'q6 weeks', cls:'low' },
-  mod:  { label:'Moderate', cadence:'q4 weeks', cls:'mod' },
-  high: { label:'High',     cadence:'q2 weeks', cls:'high' }
-};
-const ORDER = ['low','mod','high'];
-
-const BASE_PLANS = {
-  low: [
-    'Provider or APP visit every 6 weeks',
-    'Telephonic touchpoint by RN/MA midway between visits',
-    'Medication reconciliation at each visit',
-    'Advance care planning conversation; document and bill ACP (99497) if \u226516 min',
-    'Confirm after-hours triage number is posted in the home'
-  ],
-  mod: [
-    'Provider or APP visit every 4 weeks',
-    'Telephonic touchpoint by RN/MA every 2 weeks between visits',
-    'Post-discharge call within 48\u201372 hours after any hospitalization or ED visit',
-    'Medication reconciliation and deprescribing review',
-    'Goals-of-care conversation this visit; update ACP documents',
-    'Verify PCM/APCM enrollment and consent are current',
-    'Caregiver burden assessment; social work referral if strained'
-  ],
-  high: [
-    'Provider or APP visit every 2 weeks; first visit within 7 days of tier assignment',
-    'Weekly telephonic touchpoint between visits',
-    'Same-week post-discharge visit after any hospitalization or ED visit',
-    'Goals-of-care conversation this visit; confirm code status and surrogate',
-    'Symptom management protocol review; ensure urgent-symptom orders in place',
-    'Medication simplification and deprescribing review',
-    'Home safety and equipment needs assessment',
-    'Review after-hours escalation plan with patient and caregiver'
-  ]
-};
-
-const FLAG_NAMES = {
-  poly:'Polypharmacy (\u226510 meds)', alone:'Lives alone / limited support',
-  falls:'Recurrent falls', wt:'Unintentional weight loss >5%', cog:'Cognitive impairment'
-};
-const FLAG_PLANS = {
-  poly:  { txt:'Polypharmacy \u2014 structured deprescribing review; consider pharmacist consult; prioritize Beers-list agents' },
-  alone: { txt:'Limited support \u2014 social work referral; establish emergency contact plan; consider personal emergency response system' },
-  falls: { txt:'Fall risk \u2014 home safety evaluation; PT referral; review orthostatic-risk and sedating medications' },
-  wt:    { txt:'Weight loss \u2014 nutrition support discussion; trend weights each visit; document decline (supports LCD criteria if hospice-eligible)' },
-  cog:   { txt:'Cognitive impairment \u2014 assess decision-making capacity; confirm healthcare surrogate documented; simplify medication regimen; caregiver education' }
-};
-
+/* ---------- helpers ---------- */
 function cciDiseasePoints(){
   let pts = state.CCILIVER + state.CCIDM + state.CCITUMOR;
   document.querySelectorAll('#cci-conditions .cci-item').forEach((btn,i)=>{
@@ -609,27 +764,30 @@ function cciDiseasePoints(){
 }
 function laceCFromDisease(d){ return d>=4 ? 5 : d; }
 
+function flagPts(k){
+  const el = document.querySelector('.flag input[data-flag="'+k+'"]');
+  return el && el.dataset.pts ? parseInt(el.dataset.pts,10) : 0;
+}
+
 function updatePathwaySuggestions(){
   const condOn = k => {
     const el = document.querySelector('#cci-conditions .cci-item[data-cond="'+k+'"]');
     return el ? el.classList.contains('sel') : false;
   };
-  const sug = {
-    hf: condOn('hf'),
-    copd: condOn('copd'),
-    dementia: condOn('dementia'),
-    esrd: condOn('esrd'),
-    falls: !!state.flags.falls
-  };
+  const sug = { hf:condOn('hf'), copd:condOn('copd'), dementia:condOn('dementia'), esrd:condOn('esrd'), falls:!!state.flags.falls };
   document.querySelectorAll('#pathways .pill').forEach(p=>{
     const k = p.dataset.path;
     p.classList.toggle('suggested', !!sug[k] && !p.classList.contains('sel'));
   });
 }
 
+function fmtDate(d){ return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }
+
+/* ---------- render ---------- */
 function render(){
   updatePathwaySuggestions();
-  // --- CCI ---
+
+  // --- CCI / severity inputs ---
   const disease = cciDiseasePoints();
   const laceC = laceCFromDisease(disease);
   const cciTotal = state.CCIAGE===null ? null : disease + state.CCIAGE;
@@ -638,115 +796,166 @@ function render(){
     surv = Math.round(100 * Math.pow(0.983, Math.exp(0.9 * cciTotal)));
     surv = Math.max(0, Math.min(100, surv));
   }
-  document.getElementById('cci-total').textContent = cciTotal===null ? '\u2013 (select age)' : cciTotal;
-  document.getElementById('cci-surv').textContent = surv===null ? '\u2013' : surv + '%';
+  document.getElementById('cci-total').textContent = cciTotal===null ? '– (select age)' : cciTotal;
+  document.getElementById('cci-surv').textContent = surv===null ? '–' : surv + '%';
   document.getElementById('cci-lace').textContent = laceC;
   document.getElementById('cci-n').innerHTML = cciTotal===null ? '&ndash;' : cciTotal;
-  lastCci = cciTotal; lastSurv = surv;
+  last.cci = cciTotal; last.surv = surv;
 
-  // --- LACE ---
-  const laceReady = state.L!==null && state.A!==null && state.E!==null && state.CCIAGE!==null;
-  const lace = laceReady ? state.L + state.A + laceC + state.E : null;
-  document.getElementById('lace-n').innerHTML = lace===null ? '&ndash;' : lace;
+  // --- LACE reference ---
+  let lace = null, laceParts = null;
+  if(state.RECENCY===0){
+    // no admission in 6 months: L=0, A=0
+    if(state.E!==null){ lace = laceC + state.E; laceParts = {L:0,A:0,C:laceC,E:state.E}; }
+  } else if(state.L!==null && state.A!==null && state.E!==null){
+    lace = state.L + state.A + laceC + state.E; laceParts = {L:state.L,A:state.A,C:laceC,E:state.E};
+  }
+  document.getElementById('lace-n').innerHTML = lace===null ? '&ndash;' : lace + ' <span style="color:var(--muted)">(v1 band: ' + (lace<=4?'Low':(lace<=9?'Moderate':'High')) + ')</span>';
+  last.lace = lace; last.laceParts = laceParts;
+
+  // --- PPS & trend ---
   document.getElementById('pps-n').innerHTML = state.PPS===null ? '&ndash;' : state.PPS+'%';
-  lastLace = lace;
-
-  // --- Flags ---
-  const nFlags = Object.values(state.flags).filter(Boolean).length;
-  const fc = document.getElementById('flag-counter');
-  fc.textContent = nFlags + ' of 5 indicators selected \u2014 ' + (nFlags>=2 ? 'tier escalated one level' : '2 or more escalates the tier');
-  fc.classList.toggle('hot', nFlags>=2);
-
-  // --- PPS trend ---
   const trendEl = document.getElementById('pps-trend');
-  const trajNote = document.getElementById('traj-note');
-  trajNote.classList.remove('show');
-  let rapidDecline = false;
+  let delta = null, trajPts = 0, rapid = false;
   if(state.PPS!==null && state.PPSPRIOR!==null && state.PPSPRIOR>0){
-    const delta = state.PPSPRIOR - state.PPS;
+    delta = state.PPSPRIOR - state.PPS;
     if(delta>0){
-      trendEl.textContent = '\u25BC ' + delta + ' pts since admission';
+      trendEl.textContent = '▼ ' + delta + ' pts';
       trendEl.className = 'trend down';
-      if(delta>=20){
-        rapidDecline = true;
-        trajNote.innerHTML = '<b>Rapid functional decline:</b> PPS dropped ' + delta + ' points since admission. Prioritize goals-of-care conversation and document trajectory (PPS trend, weights, intake) \u2014 supports LCD criteria if hospice referral becomes appropriate.';
-        trajNote.classList.add('show');
-      }
+      if(delta>=20){ trajPts = 3; rapid = true; } else if(delta>=10){ trajPts = 1; }
     } else {
-      trendEl.textContent = delta===0 ? 'Stable since admission' : '\u25B2 improved ' + (-delta) + ' pts';
+      trendEl.textContent = delta===0 ? 'Stable' : '▲ improved ' + (-delta) + ' pts';
       trendEl.className = 'trend flat';
     }
-  } else {
-    trendEl.textContent = '';
-  }
-  lastRapid = rapidDecline;
+  } else { trendEl.textContent = ''; }
+  last.ppsDelta = delta; last.rapid = rapid;
 
-  ['seg-low','seg-mod','seg-high'].forEach(id=>document.getElementById(id).classList.remove('on'));
-  const bump = document.getElementById('bump-note');
-  bump.classList.remove('show');
-  const hospice = document.getElementById('hospice-alert');
-  hospice.classList.remove('show');
+  // --- Dynamic flags ---
+  const dynOn = DYNAMIC.filter(k=>state.flags[k]);
+  const dynPts = dynOn.reduce((s,k)=>s+flagPts(k),0);
+  const fc = document.getElementById('flag-counter');
+  fc.textContent = dynOn.length + ' dynamic indicator' + (dynOn.length===1?'':'s') + ' selected — ' + dynPts + ' point' + (dynPts===1?'':'s');
+  fc.classList.toggle('hot', dynPts>=3);
+
+  // --- readiness ---
+  const ready = state.RECENCY!==null && state.ADM!==null && state.E!==null && state.PPS!==null;
   const cadBox = document.getElementById('cadence-box');
   const planEmpty = document.getElementById('plan-empty');
   const planContent = document.getElementById('plan-content');
+  const bump = document.getElementById('bump-note');
+  const restrat = document.getElementById('restrat-note');
+  ORDER.forEach(t=>document.getElementById('seg-'+t).classList.remove('on'));
+  bump.classList.remove('show'); restrat.classList.remove('show');
 
-  if(lace===null || state.PPS===null){
+  // --- Severity (independent of readiness; needs PPS) ---
+  const sevBadge = document.getElementById('sev-badge');
+  const sevWhy = document.getElementById('sev-why');
+  const traj = document.getElementById('traj-note');
+  const hosp = document.getElementById('hospice-alert');
+  traj.classList.remove('show'); hosp.classList.remove('show');
+  let sev = null, why = '';
+  if(state.PPS!==null){
+    if(state.PPS<=40 || (state.PPS<=50 && rapid)){
+      sev = 'adv';
+      why = state.PPS<=40 ? 'PPS ≤40%' : 'PPS ≤50% with ≥20-point decline';
+    } else if(state.PPS<=60 || (cciTotal!==null && cciTotal>=8)){
+      sev = 'elev';
+      why = state.PPS<=60 ? 'PPS 50–60%' : 'CCI ≥8 (est. 10-yr survival ' + surv + '%)';
+      if(state.PPS<=60 && cciTotal!==null && cciTotal>=8) why = 'PPS 50–60% and CCI ≥8';
+    } else {
+      sev = 'std'; why = 'PPS ≥70%' + (cciTotal!==null ? ', CCI ' + cciTotal : '');
+    }
+  }
+  sevBadge.className = 'sev-badge' + (sev ? ' '+sev : '');
+  sevBadge.textContent = sev===null ? '–' : (sev==='adv'?'Advanced':(sev==='elev'?'Elevated':'Standard'));
+  sevWhy.textContent = sev===null ? 'Enter PPS (and Charlson, if known).' : why + ' — drives goals-of-care prompts, not cadence.';
+  last.sev = sev; last.sevWhy = why;
+
+  if(rapid){
+    traj.innerHTML = '<b>Rapid functional decline:</b> PPS dropped ' + delta + ' points since last stratification. Document trajectory (PPS trend, weights, intake) this visit — supports LCD criteria if hospice referral becomes appropriate.';
+    traj.classList.add('show');
+  }
+  const showHospice = sev==='adv';
+  if(showHospice){
+    hosp.innerHTML = '<b>Hospice eligibility review indicated.</b> ' + why + ' — discuss goals of care and evaluate against LCD criteria. Document functional decline (PPS trend, weight, intake) to support certification if appropriate.';
+    hosp.classList.add('show');
+  }
+  last.hospice = showHospice;
+
+  if(!ready){
     cadBox.style.display='none';
     planEmpty.style.display='block';
     planContent.innerHTML='';
-    lastTierLabel = null;
+    document.getElementById('inst-n').innerHTML='&ndash;';
+    document.getElementById('inst-n').classList.remove('hot');
+    last.ready = false; last.tier = null;
     return;
   }
 
-  // Base tier from LACE
-  let idx = lace<=4 ? 0 : (lace<=9 ? 1 : 2);
+  // --- Instability score ---
+  const breakdown = [];
+  const addB = (label,pts)=>{ if(pts>0) breakdown.push({label,pts}); };
+  addB(['','Discharge 91–180 days ago','Discharge 31–90 days ago','','Discharge ≤30 days ago'][state.RECENCY], state.RECENCY);
+  addB(state.ADM + ' admission' + (state.ADM>1?'s':'') + (state.ADM===3?' (3+)':''), state.ADM);
+  addB(state.E + ' ED visit' + (state.E>1?'s':'') + (state.E===3?' (3+)':''), state.E);
+  addB('PPS decline ' + (delta||0) + ' pts', trajPts);
+  dynOn.forEach(k=>addB(FLAG_NAMES[k], flagPts(k)));
+  const score = breakdown.reduce((s,b)=>s+b.pts,0);
+  const instEl = document.getElementById('inst-n');
+  instEl.textContent = score;
+  instEl.classList.toggle('hot', score>=9);
+
+  let idx = tierFromScore(score);
   const baseTier = ORDER[idx];
-
-  // Escalators
-  const escalators = [];
-  if(state.PPS<=40){ escalators.push('PPS \u226440%'); }
-  if(state.ADM!==null && state.ADM>1){ escalators.push(state.ADM + '+ admissions in 6 months'); }
-  if(nFlags>=2){ escalators.push(nFlags + ' additional risk indicators'); }
-
-  escalators.forEach(()=>{ idx = Math.min(idx+1, 2); });
+  const ruleIntensive = state.RECENCY===4 && idx<3;
+  if(ruleIntensive) idx = 3;
+  const preOvr = ORDER[idx];
+  if(state.OVR!==0) idx = Math.max(0, Math.min(3, idx + state.OVR));
   const tier = ORDER[idx];
-  lastEsc = escalators; lastBaseTier = baseTier;
 
-  if(escalators.length && tier!==baseTier){
-    bump.innerHTML = 'Escalated from <b>'+TIERS[baseTier].label+'</b> to <b>'+TIERS[tier].label+'</b> risk:' +
-      '<ul>' + escalators.map(e=>'<li>'+e+'</li>').join('') + '</ul>';
-    bump.classList.add('show');
-  } else if(escalators.length && baseTier==='high'){
-    bump.innerHTML = '<b>High</b> risk with additional escalating factors present: ' + escalators.join('; ') + '.';
-    bump.classList.add('show');
-  }
+  last.ready = true; last.score = score; last.breakdown = breakdown; last.baseTier = baseTier;
+  last.tier = tier; last.ruleIntensive = ruleIntensive; last.ovr = state.OVR;
+  last.ovrReason = document.getElementById('ovr-reason').value.trim();
 
-  const showHospice = (tier==='high' && state.PPS<=40);
-  if(showHospice){ hospice.classList.add('show'); }
-  lastHospice = showHospice;
+  // breakdown note
+  let bh = '<b>Score ' + score + '</b>' + (breakdown.length ? ':' : ' — no instability drivers present.');
+  if(breakdown.length) bh += '<ul>' + breakdown.map(b=>'<li>'+b.label+' <b>+'+b.pts+'</b></li>').join('') + '</ul>';
+  if(ruleIntensive) bh += '<div class="rule" style="margin-top:6px">Discharge within 30 days → Intensive tier for 30 days (score band: ' + TIERS[baseTier].label + ').</div>';
+  if(state.OVR!==0) bh += '<div class="ovr" style="margin-top:6px">Clinician adjustment: ' + (state.OVR>0?'stepped up':'stepped down') + ' from ' + TIERS[preOvr].label + ' to ' + TIERS[tier].label + (last.ovrReason ? ' — ' + last.ovrReason : ' — <span style="font-weight:normal">reason required</span>') + '.</div>';
+  bump.innerHTML = bh; bump.classList.add('show');
 
   document.getElementById('seg-'+tier).classList.add('on');
-
   const t = TIERS[tier];
-  lastTierLabel = t.label; lastCadence = t.cadence;
   cadBox.style.display='flex';
   cadBox.className = 'cadence '+t.cls;
   document.getElementById('cadence-big').textContent = t.cadence;
-  document.getElementById('cadence-sub').textContent = t.label+' risk \u2014 provider/APP visit cadence';
+  document.getElementById('cadence-sub').innerHTML = t.label+' — provider/APP visit cadence<span class="rn">'+t.rn+'</span>';
 
-  // Plan
-  planEmpty.style.display='none';
-  let html = '<h3>Suggested plan &mdash; '+t.label+' risk</h3><ul>';
-  BASE_PLANS[tier].forEach(item=>{ html += '<li>'+item+'</li>'; });
-  if(rapidDecline){
-    html += '<li class="urgent">Rapid PPS decline \u2014 document functional trajectory this visit; prioritize prognosis-framed goals-of-care conversation</li>';
+  last.restratDate = null;
+  if(tier==='int'){
+    const d = new Date(); d.setDate(d.getDate()+30);
+    last.restratDate = fmtDate(d);
+    restrat.innerHTML = '<b>Time-limited tier.</b> Re-stratify by <b>' + last.restratDate + '</b>. Step down to High (q4 weeks) unless there has been a new acute event or active decline.';
+    restrat.classList.add('show');
   }
+
+  // --- Plan ---
+  planEmpty.style.display='none';
+  let html = '<h3>Visit plan &mdash; '+t.label+'</h3><ul>';
+  BASE_PLANS[tier].forEach(item=>{ html += '<li>'+item+'</li>'; });
   html += '</ul>';
 
-  const activeFlags = Object.keys(state.flags).filter(k=>state.flags[k]);
-  if(activeFlags.length){
+  if(sev){
+    html += '<h3>Goals of care &mdash; ' + (sev==='adv'?'Advanced':(sev==='elev'?'Elevated':'Standard')) + ' severity</h3><ul>';
+    SEV_PLANS[sev].forEach(item=>{ html += '<li class="sev">'+item+'</li>'; });
+    if(rapid) html += '<li class="urgent">Rapid PPS decline — document functional trajectory this visit; prioritize prognosis-framed goals-of-care conversation</li>';
+    html += '</ul>';
+  }
+
+  const allFlags = Object.keys(state.flags).filter(k=>state.flags[k]);
+  if(allFlags.length){
     html += '<h3>Targeted actions from risk indicators</h3><ul>';
-    activeFlags.forEach(k=>{ html += '<li class="flagged">'+FLAG_PLANS[k].txt+'</li>'; });
+    allFlags.forEach(k=>{ html += '<li class="'+(DYNAMIC.includes(k)?'urgent':'flagged')+'">'+FLAG_PLANS[k]+'</li>'; });
     html += '</ul>';
   }
 
@@ -756,60 +965,61 @@ function render(){
     chosen.forEach(i=>{ html += '<li class="chosen">'+i+'</li>'; });
     html += '</ul>';
   }
-
   planContent.innerHTML = html;
 }
 
+/* ---------- summary ---------- */
 function buildSummaryText(){
   const lines = [];
-  // Risk tier first — the very first line, unlabeled
-  if(lastTierLabel){
-    let tierLine = lastTierLabel.toUpperCase();
-    if(lastEsc.length && lastBaseTier && TIERS[lastBaseTier].label!==lastTierLabel){
-      tierLine += ' (base ' + TIERS[lastBaseTier].label + '; escalated by: ' + lastEsc.join(', ') + ')';
-    } else if(lastEsc.length){
-      tierLine += ' (escalating factors: ' + lastEsc.join(', ') + ')';
-    }
+  const sevName = s => s==='adv'?'ADVANCED':(s==='elev'?'ELEVATED':'STANDARD');
+  if(last.ready){
+    const t = TIERS[last.tier];
+    let tierLine = t.label.toUpperCase() + ' instability (score ' + last.score + ')';
+    if(last.ruleIntensive) tierLine += ' — discharge ≤30 days rule';
+    if(last.ovr!==0) tierLine += ' — clinician ' + (last.ovr>0?'step-up':'step-down') + (last.ovrReason ? ': ' + last.ovrReason : '');
     lines.push(tierLine);
-    lines.push('Visit cadence: ' + lastCadence + ' (provider/APP)');
-    if(lastHospice){ lines.push('** Hospice eligibility review indicated: High risk with PPS ≤40% **'); }
-    if(lastRapid){ lines.push('** Rapid functional decline: document PPS trajectory, weights, intake **'); }
+    lines.push('Visit cadence: ' + t.cadence + ' (provider/APP); ' + t.rn);
+    if(last.restratDate) lines.push('Re-stratify by ' + last.restratDate + ' (time-limited Intensive tier)');
+    if(last.sev) lines.push('Prognostic severity: ' + sevName(last.sev) + ' (' + last.sevWhy + ')');
+    if(last.hospice) lines.push('** Hospice eligibility review indicated **');
+    if(last.rapid) lines.push('** Rapid functional decline: document PPS trajectory, weights, intake **');
     lines.push('');
   }
-  lines.push('ACC RISK STRATIFICATION SUMMARY');
+  lines.push('ACC RISK STRATIFICATION SUMMARY (v2)');
   lines.push('Date: ' + new Date().toLocaleDateString());
   lines.push('');
-  if(lastLace!==null){
-    lines.push('LACE score: ' + lastLace + ' (L=' + state.L + ', A=' + state.A + ', C=' + laceCFromDisease(cciDiseasePoints()) + ', E=' + state.E + ')');
+  if(last.ready){
+    lines.push('Instability score ' + last.score + ': ' + (last.breakdown.length ? last.breakdown.map(b=>b.label+' +'+b.pts).join('; ') : 'no drivers'));
   }
-  if(lastCci!==null){
-    lines.push('Charlson Comorbidity Index: ' + lastCci + (lastSurv!==null ? ' (est. 10-year survival ' + lastSurv + '%)' : ''));
-  }
-  if(state.ADM!==null){ lines.push('Inpatient admissions, past 6 months: ' + (state.ADM===3 ? '3+' : state.ADM)); }
   if(state.PPS!==null){
-    let ppsLine = 'PPS today: ' + state.PPS + '%';
-    if(state.PPSPRIOR!==null && state.PPSPRIOR>0){
-      const d = state.PPSPRIOR - state.PPS;
-      ppsLine += ' | PPS on admission: ' + state.PPSPRIOR + '%';
-      if(d>0) ppsLine += ' (declined ' + d + ' points)';
-      else if(d<0) ppsLine += ' (improved ' + (-d) + ' points)';
-      else ppsLine += ' (stable)';
+    let p = 'PPS today: ' + state.PPS + '%';
+    if(last.ppsDelta!==null){
+      p += ' | PPS at last stratification: ' + state.PPSPRIOR + '%';
+      p += last.ppsDelta>0 ? ' (declined ' + last.ppsDelta + ' points)' : (last.ppsDelta<0 ? ' (improved ' + (-last.ppsDelta) + ' points)' : ' (stable)');
     }
-    lines.push(ppsLine);
+    lines.push(p);
   }
-  const activeFlags = Object.keys(state.flags).filter(k=>state.flags[k]);
-  if(activeFlags.length){
-    lines.push('Additional risk indicators (' + activeFlags.length + '/5): ' + activeFlags.map(k=>FLAG_NAMES[k]).join('; '));
-  }
+  if(last.cci!==null) lines.push('Charlson Comorbidity Index: ' + last.cci + (last.surv!==null ? ' (est. 10-year survival ' + last.surv + '%)' : ''));
+  if(last.lace!==null) lines.push('LACE (reference only): ' + last.lace + ' (L=' + last.laceParts.L + ', A=' + last.laceParts.A + ', C=' + last.laceParts.C + ', E=' + last.laceParts.E + ')');
+  const dyn = DYNAMIC.filter(k=>state.flags[k]);
+  const stat = ['poly','cog','alone'].filter(k=>state.flags[k]);
+  if(dyn.length) lines.push('Dynamic indicators: ' + dyn.map(k=>FLAG_NAMES[k]).join('; '));
+  if(stat.length) lines.push('Static indicators: ' + stat.map(k=>FLAG_NAMES[k]).join('; '));
   lines.push('');
-  if(lastTierLabel){
-    lines.push('PLAN:');
-    BASE_PLANS[ORDER[['Low','Moderate','High'].indexOf(lastTierLabel)]].forEach(item=>lines.push('- ' + item));
-    if(lastRapid){ lines.push('- Rapid PPS decline: document functional trajectory this visit; prioritize prognosis-framed goals-of-care conversation'); }
-    if(activeFlags.length){
+  if(last.ready){
+    lines.push('VISIT PLAN:');
+    BASE_PLANS[last.tier].forEach(item=>lines.push('- ' + item));
+    if(last.sev){
+      lines.push('');
+      lines.push('GOALS OF CARE (' + sevName(last.sev) + ' severity):');
+      SEV_PLANS[last.sev].forEach(item=>lines.push('- ' + item));
+      if(last.rapid) lines.push('- Rapid PPS decline: document functional trajectory this visit; prioritize prognosis-framed goals-of-care conversation');
+    }
+    const all = Object.keys(state.flags).filter(k=>state.flags[k]);
+    if(all.length){
       lines.push('');
       lines.push('TARGETED ACTIONS:');
-      activeFlags.forEach(k=>lines.push('- ' + FLAG_PLANS[k].txt));
+      all.forEach(k=>lines.push('- ' + FLAG_PLANS[k]));
     }
     const chosen = Object.keys(state.ints).filter(k=>state.ints[k]);
     if(chosen.length){
@@ -818,7 +1028,7 @@ function buildSummaryText(){
       chosen.forEach(i=>lines.push('- ' + i));
     }
   } else {
-    lines.push('(Assessment incomplete \u2014 complete LACE items, CCI age, and PPS to generate tier and plan)');
+    lines.push('(Assessment incomplete — complete the three utilization items and PPS today to generate tier and plan)');
   }
   return lines.join('\n');
 }
@@ -827,7 +1037,7 @@ function copySummary(){
   const text = buildSummaryText();
   const btn = document.getElementById('copy-btn');
   function done(){
-    btn.textContent = 'Copied \u2713';
+    btn.textContent = 'Copied ✓';
     btn.classList.add('copied');
     setTimeout(()=>{ btn.textContent='Copy summary'; btn.classList.remove('copied'); }, 2000);
   }
@@ -843,7 +1053,7 @@ function fallbackCopy(text, done){
   ta.style.position = 'fixed'; ta.style.opacity = '0';
   document.body.appendChild(ta);
   ta.select();
-  try{ document.execCommand('copy'); done(); }catch(e){ alert('Copy failed \u2014 please select and copy manually.'); }
+  try{ document.execCommand('copy'); done(); }catch(e){ alert('Copy failed — please select and copy manually.'); }
   document.body.removeChild(ta);
 }
 
