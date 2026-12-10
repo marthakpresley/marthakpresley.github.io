@@ -5083,16 +5083,28 @@ body {
         <button class="add-to-summary-btn" data-summary-btn="disp-rn-resolved" onclick="addToSummary('disp-rn-resolved', 'RN Resolved')">+ Add To Summary</button>
       </div>
 
-      <!-- APP Contacted -->
+      <!-- APP Escalation for Clinical Input -->
       <div style="border-left:4px solid var(--alive-blue);padding:12px 14px;background:rgba(50,97,149,0.06);border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
           <span style="font-size:24px;flex-shrink:0;">👩‍⚕️</span>
           <div style="min-width:0;">
-            <div style="font-weight:700;color:var(--alive-blue);font-size:15px;">APP Contacted</div>
-            <div style="font-size:12px;color:var(--text-light);margin-top:2px;">Escalated to provider for orders, direction, or clinical decision-making.</div>
+            <div style="font-weight:700;color:var(--alive-blue);font-size:15px;">APP Escalation for Clinical Input</div>
+            <div style="font-size:12px;color:var(--text-light);margin-top:2px;">APP contacted during the call for orders, direction, or clinical decision-making.</div>
           </div>
         </div>
-        <button class="add-to-summary-btn" data-summary-btn="disp-app-contacted" onclick="addToSummary('disp-app-contacted', 'APP Contacted')">+ Add To Summary</button>
+        <button class="add-to-summary-btn" data-summary-btn="disp-app-escalation" onclick="addToSummary('disp-app-escalation', 'APP Escalation for Clinical Input')">+ Add To Summary</button>
+      </div>
+
+      <!-- Primary Team Notified for Follow-Up -->
+      <div style="border-left:4px solid var(--alive-brown);padding:12px 14px;background:rgba(145,99,76,0.07);border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+          <span style="font-size:24px;flex-shrink:0;">📨</span>
+          <div style="min-width:0;">
+            <div style="font-weight:700;color:var(--alive-brown);font-size:15px;">Primary Team Notified for Follow-Up</div>
+            <div style="font-size:12px;color:var(--text-light);margin-top:2px;">Primary team informed of the call so they can follow up — no clinical input needed during the call.</div>
+          </div>
+        </div>
+        <button class="add-to-summary-btn" data-summary-btn="disp-primary-team-notified" onclick="addToSummary('disp-primary-team-notified', 'Primary Team Notified for Follow-Up')">+ Add To Summary</button>
       </div>
 
       <!-- Patient to ED / Hospital -->
